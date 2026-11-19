@@ -14,10 +14,12 @@ export const cryptoApi = createApi({
   baseQuery: fetchBaseQuery({ baseUrl }),
   endpoints: (builder) => ({
     getCryptos: builder.query({
-      query: (count) => createRequest(`/exchanges`),
+      query: (count) => createRequest(`/coins`),
     }),
   }),
 });
+
+export const { useGetCryptosQuery } = cryptoApi;
 /*var options = {
   method: 'GET',
   url: 'https://coinranking1.p.rapidapi.com/exchanges',
