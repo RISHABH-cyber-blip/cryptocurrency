@@ -1,7 +1,36 @@
-import React from 'react'
+import React,{useState} from 'react'
+import millify from 'millify'
+import { Card, Row, Col, Input } from 'antd'
+import { Link } from 'react-router-dom'
+
+
+import { useGetCryptosQuery } from '../../services/cryptoApi'
 
 const Cryptocurrencies = () => {
-  return <div>Cryptocurrencies</div>
+  const { data: CryptosList, isFetching } = useGetCryptosQuery();
+  const [cryptos, setCryptos] = useState(CryptosList?.data?.coins);
+
+  console.log(cryptos);
+  
+
+
+  if (isFetching) return 'Loading...';
+
+  return 
+  <>
+  <Row gutter={[32, 32]} className="crypto-card-container">
+    {cryptos?.map((currency) => (
+      <Col xs={24} sm={12} md={8} lg={6} key={currency.id}>
+        <Card title={currency.name} extra={<img width="30px" src={currency.iconUrl} alt={currency.name} />} className="crypto-card">
+          <p>Price: ${millify(currency.price)}</p>
+          <p>Market Cap: ${millify(currency.marketCap)}</p>
+          <p>24h Change: {currency.change}%</p>
+        </Card>
+      </Col>
+    ))}
+
+    </Row>
+  </>
 }
 
 export default Cryptocurrencies
