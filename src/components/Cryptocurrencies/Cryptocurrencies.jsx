@@ -21,11 +21,13 @@ const Cryptocurrencies = () => {
   <Row gutter={[32, 32]} className="crypto-card-container">
     {cryptos?.map((currency) => (
       <Col xs={24} sm={12} md={8} lg={6} key={currency.id}>
-        <Card title={currency.name} extra={<img width="30px" src={currency.iconUrl} alt={currency.name} />} className="crypto-card">
+        <Link to={`/crypto/${currency.id}`}>
+        <Card title={`${currency.rank}. ${currency.name}`} extra={<img width="30px" src={currency.iconUrl} alt={currency.name} />} hoverable className="crypto-card">
           <p>Price: ${millify(currency.price)}</p>
           <p>Market Cap: ${millify(currency.marketCap)}</p>
           <p>24h Change: {currency.change}%</p>
         </Card>
+        </Link>
       </Col>
     ))}
 
