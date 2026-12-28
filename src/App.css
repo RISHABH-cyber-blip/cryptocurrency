@@ -162,7 +162,7 @@ a:hover{
 
 .stats-container{
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     gap: 40px;
 }
@@ -178,6 +178,10 @@ a:hover{
     font-weight: 700 !important;
     margin-top: 20px !important;
     color: var(--pink) !important;
+}
+
+.coin-value-statistics-heading{
+    text-align: center;
 }
 
 .coin-stats{
