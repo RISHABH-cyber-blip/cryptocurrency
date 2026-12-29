@@ -23,6 +23,9 @@ export const cryptoApi = createApi({
       query: ({ coinId, timeperiod }) =>
         createRequest(`/coin/${coinId}/history?timePeriod=${timeperiod}`),
     }),
+    getExchanges: builder.query({
+      query: () => createRequest('/exchanges'),
+    }),
   }),
 });
 
@@ -30,6 +33,7 @@ export const {
   useGetCryptosQuery,
   useGetCryptoDetailsQuery,
   useGetCryptoHistoryQuery,
+  useGetExchangesQuery
 } = cryptoApi;
 /*var options = {
   method: 'GET',
